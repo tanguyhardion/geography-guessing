@@ -81,7 +81,7 @@ onMounted(() => card.value?.focus());
 .eyebrow {
   color: var(--ok);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

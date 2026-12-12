@@ -81,6 +81,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Feature, FeatureCollection } from "geojson";
 import { useGameStore } from "../../store/game";
+import { enableSmoothWheelZoom } from "../../utils/smoothWheelZoom";
 
 const props = defineProps<{
   /** Region outlines: the playable regions, or the backdrop of a "points" map. */
@@ -93,6 +94,7 @@ const container = ref<HTMLElement | null>(null);
 let map: L.Map | undefined;
 let group: L.LayerGroup | undefined;
 let resizeObserver: ResizeObserver | undefined;
+let disableSmoothWheel: (() => void) | undefined;
 const layers = new Map<string, L.Path[]>();
 let hoveredId: string | null = null;
 /** Hint circle, answer label and marker ring for the current question. */
@@ -154,9 +156,10 @@ function styleFor(id: string): L.CircleMarkerOptions {
       fillOpacity,
     };
   }
+  const emphasised = revealed || hovered || flash !== null;
   return {
-    color,
-    weight: revealed ? 3 : hovered || flash ? 2.5 : 1,
+    color: emphasised ? color : palette.stroke,
+    weight: revealed ? 3 : emphasised ? 2.5 : 1,
     fillColor: color,
     fillOpacity,
   };
@@ -434,13 +437,17 @@ onMounted(() => {
     attributionControl: false,
     minZoom: 0.5, // lets a whole country/continent fit on a phone screen
     maxZoom: 11,
-    zoomSnap: 0.25,
+    // Fractional zoom so the wheel can glide between levels (see
+    // smoothWheelZoom); the +/- buttons still move one whole level.
+    zoomSnap: 0,
+    scrollWheelZoom: false,
     maxBounds: [
       [-85, -220],
       [85, 220],
     ],
     maxBoundsViscosity: 0.8,
   });
+  disableSmoothWheel = enableSmoothWheelZoom(map);
   build();
 
   resizeObserver = new ResizeObserver(() => map?.invalidateSize());
@@ -492,6 +499,7 @@ onUnmounted(() => {
   window.cancelAnimationFrame(flyFrame);
   darkQuery.removeEventListener("change", onThemeChange);
   resizeObserver?.disconnect();
+  disableSmoothWheel?.();
   map?.remove();
   map = undefined;
   layers.clear();
@@ -538,7 +546,7 @@ onUnmounted(() => {
     box-shadow: var(--shadow-2);
     font-family: var(--font-body);
     font-size: 0.95rem;
-    font-weight: 800;
+    font-weight: 600;
     white-space: nowrap;
 
     &::before {

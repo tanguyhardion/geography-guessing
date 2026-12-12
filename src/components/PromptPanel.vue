@@ -154,13 +154,13 @@ const targetLang = computed(() => {
   animation: rise 0.25s ease;
 
   strong {
-    font-weight: 800;
+    font-weight: 600;
   }
 }
 
 .help-label {
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

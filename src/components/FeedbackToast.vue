@@ -58,7 +58,7 @@ onUnmounted(() => window.clearTimeout(hideTimer));
   text-align: center;
 
   strong {
-    font-weight: 800;
+    font-weight: 600;
   }
 
   &.success {

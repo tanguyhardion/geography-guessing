@@ -38,7 +38,7 @@ const props = defineProps<{
 
 // Categorical palette, readable on both the light and the dark surface.
 const SERIES_COLORS = [
-  "#2a8fb0",
+  "#0056f1",
   "#d9662b",
   "#3a9d63",
   "#b3528f",

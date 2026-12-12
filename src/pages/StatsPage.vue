@@ -350,7 +350,7 @@ th {
     padding: 10px 14px;
     color: var(--ink-2);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.05em;
     text-align: inherit;
     text-transform: uppercase;

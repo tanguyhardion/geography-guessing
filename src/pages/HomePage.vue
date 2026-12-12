@@ -1,8 +1,12 @@
 <template>
   <div class="home">
-    <header class="masthead">
-      <div class="masthead-top">
-        <RouterLink :to="{ name: 'Stats' }" class="btn stats-link">
+    <nav class="topbar">
+      <div class="topbar-inner">
+        <span class="brand">
+          <img class="logo" :src="logoUrl" alt="" />
+          Quiz Géographique
+        </span>
+        <RouterLink :to="{ name: 'Stats' }" class="btn btn-quiet stats-link">
           <svg
             width="16"
             height="16"
@@ -13,17 +17,18 @@
             <path
               d="M5 20v-7M12 20V5M19 20v-10"
               stroke="currentColor"
-              stroke-width="2.4"
+              stroke-width="2.2"
               stroke-linecap="round"
             />
           </svg>
           Statistiques
         </RouterLink>
       </div>
-      <h1 class="title">
-        <img class="logo" :src="logoUrl" alt="" />
-        <span>Quiz Géographique</span>
-      </h1>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow mono">{{ MODES.length }} quiz · cartes, drapeaux, capitales</p>
+      <h1>Apprends la géographie, <br />une carte à la fois.</h1>
       <p class="lede">
         Cartes, drapeaux, capitales et départements : douze façons de réviser la
         géographie, à ton rythme.
@@ -158,71 +163,105 @@ function toggle(id: string) {
 
 <style scoped lang="scss">
 .home {
-  width: min(1040px, 100%);
   min-height: 100%;
-  margin: 0 auto;
-  padding: 28px 20px 24px;
   display: flex;
   flex-direction: column;
 }
 
-.masthead {
-  padding-bottom: 28px;
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
 }
 
-.masthead-top {
+.topbar-inner,
+.hero,
+main,
+.footer {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.topbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  height: 60px;
 }
 
-.stats-link {
-  min-height: 38px;
-  font-size: 0.92rem;
-}
-
-h1 {
+.brand {
   display: flex;
-  align-items: flex-start;
-  gap: clamp(12px, 2vw, 20px);
-  line-height: 1.05;
-  font-size: clamp(2.4rem, 1.4rem + 5vw, 4.2rem);
+  align-items: center;
+  gap: 10px;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
 .logo {
-  flex: none;
-  width: 0.85em;
-  height: 0.85em;
-  margin-top: 0.08em;
+  width: 26px;
+  height: 26px;
+}
+
+.stats-link {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.9rem;
+}
+
+.hero {
+  padding-top: clamp(56px, 9vw, 112px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+h1 {
+  margin-top: 22px;
+  font-size: clamp(2.4rem, 1.2rem + 5vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
 }
 
 .lede {
   max-width: 34rem;
-  margin-top: 12px;
+  margin: 20px auto 0;
   color: var(--ink-2);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
 }
 
-.category {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) 3fr;
-  gap: 16px 32px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-bottom: 72px;
 }
 
 .category-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+
   h2 {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
   }
 
   p {
-    margin-top: 6px;
     color: var(--ink-2);
     font-size: 0.95rem;
   }
@@ -230,8 +269,8 @@ h1 {
 
 .modes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
   align-items: start;
   list-style: none;
 }
@@ -243,19 +282,16 @@ h1 {
   box-shadow: var(--shadow-1);
   transition:
     border-color 0.15s ease,
-    transform 0.15s ease;
+    box-shadow 0.15s ease;
 
-  &:hover,
-  &.open {
-    border-color: var(--accent);
-  }
-
-  &:hover:not(.open) {
-    transform: translateY(-2px);
+  &:hover {
+    border-color: color-mix(in srgb, var(--ink) 22%, var(--line));
+    box-shadow: var(--shadow-2);
   }
 
   &.open {
     grid-column: 1 / -1;
+    border-color: var(--accent);
   }
 }
 
@@ -266,9 +302,9 @@ h1 {
     "text chevron"
     "meta chevron";
   align-items: center;
-  gap: 10px 12px;
+  gap: 14px 12px;
   width: 100%;
-  padding: 16px 14px 14px 18px;
+  padding: 20px 18px 18px 20px;
   border-radius: var(--radius);
   color: inherit;
   text-align: left;
@@ -279,58 +315,68 @@ h1 {
   grid-area: text;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .mode-title {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.2;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 .mode-blurb {
   color: var(--ink-2);
   font-size: 0.9rem;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .mode-meta {
   grid-area: meta;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  color: var(--ink-2);
-  font-size: 0.8rem;
-  font-weight: 600;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+
+  > span {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
 }
 
-.best {
+.mode-meta > .best {
+  background: var(--ok-soft);
   color: var(--ok);
 }
 
 .chevron {
   grid-area: chevron;
   color: var(--ink-2);
-  transition: transform 0.15s ease;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
 
   .mode:hover & {
-    color: var(--accent);
+    color: var(--ink);
   }
 
   .open & {
     transform: rotate(90deg);
+    color: var(--accent);
   }
 }
 
 .continents {
-  padding: 0 18px 16px;
+  padding: 4px 20px 20px;
+  border-top: 1px solid var(--line);
 
   p {
-    margin-bottom: 8px;
+    margin: 14px 0 10px;
     color: var(--ink-2);
     font-size: 0.85rem;
-    font-weight: 600;
   }
 }
 
@@ -343,15 +389,18 @@ h1 {
 .chip {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
+  min-height: 36px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--ink);
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     border-color: var(--accent);
@@ -360,25 +409,28 @@ h1 {
 }
 
 .chip-all {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 
   &:hover {
-    background: var(--accent);
-    filter: brightness(1.08);
+    border-color: var(--ink);
+    background: var(--ink);
+    opacity: 0.86;
   }
 }
 
 .footer {
   margin-top: auto;
-  padding-top: 24px;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
   color: var(--ink-2);
   font-size: 0.88rem;
   text-align: center;
 
   a {
-    font-weight: 600;
+    color: var(--ink);
+    font-weight: 500;
     text-decoration: none;
 
     &:hover {
@@ -388,13 +440,19 @@ h1 {
 }
 
 @media (max-width: 760px) {
-  .home {
-    padding: 20px 16px;
+  .topbar-inner,
+  .hero,
+  main,
+  .footer {
+    padding-inline: 16px;
   }
 
-  .category {
-    grid-template-columns: 1fr;
-    padding: 22px 0;
+  h1 br {
+    display: none;
+  }
+
+  main {
+    gap: 40px;
   }
 
   .modes {

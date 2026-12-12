@@ -1,66 +1,67 @@
-// Design tokens. Atlas look: warm paper, ink text, one sea-blue accent.
+// Design tokens. Clean product look (ref: kinde.com via Taste Engine):
+// neutral zinc greys, one electric-blue accent, a single typeface (Geist).
 // Status colours (ok / bad / warn) are reserved for game feedback.
 :root {
   color-scheme: light dark;
 
-  --bg: #f4efe6;
-  --surface: #fffdf8;
-  --surface-2: #ebe4d6;
-  --ink: #1c2530;
-  --ink-2: #5a6470;
-  --line: #d8cfbe;
-  --accent: #17617a;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --ink: #0a0a0a;
+  --ink-2: #6b6b75;
+  --line: #e7e7ea;
+  --accent: #0056f1;
   --accent-ink: #ffffff;
-  --accent-soft: #dcebee;
-  --ok: #2b7a4b;
-  --ok-soft: #dcefe2;
-  --bad: #bf3a2b;
-  --bad-soft: #f8e0db;
-  --warn: #a8700a;
-  --warn-soft: #f6e8c8;
+  --accent-soft: #eaf1ff;
+  --ok: #15803d;
+  --ok-soft: #e6f6ec;
+  --bad: #dc2626;
+  --bad-soft: #fdeaea;
+  --warn: #c26a00;
+  --warn-soft: #fdf1de;
 
   // Map layers (read from JS in MapBoard.vue).
-  --map-sea: #d5e3e8;
-  --map-region: #17617a;
-  --map-inert: #e6dfd0;
-  --map-stroke: #fffdf8;
+  --map-sea: #eef1f5;
+  --map-region: #0056f1;
+  --map-inert: #e4e4e7;
+  --map-stroke: #ffffff;
 
-  --shadow-1:
-    0 1px 2px rgba(28, 37, 48, 0.06), 0 2px 8px rgba(28, 37, 48, 0.06);
+  --shadow-1: 0 1px 2px rgba(10, 10, 10, 0.04), 0 1px 1px rgba(10, 10, 10, 0.03);
   --shadow-2:
-    0 4px 12px rgba(28, 37, 48, 0.1), 0 16px 40px rgba(28, 37, 48, 0.14);
-  --radius: 14px;
-  --radius-sm: 9px;
+    0 2px 6px rgba(10, 10, 10, 0.05), 0 16px 40px -8px rgba(10, 10, 10, 0.14);
+  --radius: 12px;
+  --radius-sm: 8px;
 
-  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #10161c;
-    --surface: #18212a;
-    --surface-2: #222d38;
-    --ink: #ebe6da;
-    --ink-2: #9ba6b2;
-    --line: #2e3b48;
-    --accent: #63b6d1;
-    --accent-ink: #0c1318;
-    --accent-soft: #1b3440;
-    --ok: #63c58d;
-    --ok-soft: #1a3527;
-    --bad: #f07f70;
-    --bad-soft: #3d201c;
-    --warn: #e6b450;
-    --warn-soft: #3a2e14;
+    --bg: #09090b;
+    --surface: #111113;
+    --surface-2: #1b1b1f;
+    --ink: #fafafa;
+    --ink-2: #9d9da7;
+    --line: #26262b;
+    --accent: #4d8dff;
+    --accent-ink: #05070d;
+    --accent-soft: #132340;
+    --ok: #4ade80;
+    --ok-soft: #12291b;
+    --bad: #f87171;
+    --bad-soft: #351414;
+    --warn: #fbbf24;
+    --warn-soft: #33270b;
 
-    --map-sea: #0d1920;
-    --map-region: #63b6d1;
-    --map-inert: #27323d;
-    --map-stroke: #10161c;
+    --map-sea: #0e0e11;
+    --map-region: #4d8dff;
+    --map-inert: #26262b;
+    --map-stroke: #09090b;
 
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.25);
-    --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.45);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 40px -8px rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -94,8 +95,8 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -132,11 +133,12 @@ button:disabled {
   gap: 8px;
   min-height: 42px;
   padding: 0 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
+  box-shadow: var(--shadow-1);
   text-decoration: none;
   white-space: nowrap;
   transition:
@@ -145,7 +147,7 @@ button:disabled {
     transform 0.1s ease;
 
   &:hover:not(:disabled) {
-    border-color: var(--ink-2);
+    background: var(--surface-2);
   }
 
   &:active:not(:disabled) {
@@ -158,19 +160,21 @@ button:disabled {
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 
   &:hover:not(:disabled) {
-    border-color: var(--accent);
-    filter: brightness(1.08);
+    background: var(--ink);
+    border-color: var(--ink);
+    opacity: 0.86;
   }
 }
 
 .btn-quiet {
   border-color: transparent;
   background: transparent;
+  box-shadow: none;
   color: var(--ink-2);
 
   &:hover:not(:disabled) {
@@ -191,6 +195,12 @@ button:disabled {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {

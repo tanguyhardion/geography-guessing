@@ -142,7 +142,7 @@ const percent = computed(() =>
   }
 
   dd {
-    font-weight: 700;
+    font-weight: 600;
     font-size: 1rem;
   }
 }

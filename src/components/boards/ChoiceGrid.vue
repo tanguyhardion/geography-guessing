@@ -121,7 +121,7 @@ function ariaLabel(choice: Choice, index: number) {
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--line);
   background: var(--surface);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   transition:
     border-color 0.12s ease,
